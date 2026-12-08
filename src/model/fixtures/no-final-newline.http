@@ -1,0 +1,5 @@
+GET https://example.com/a
+X-One: 1
+
+###
+GET https://example.com/b

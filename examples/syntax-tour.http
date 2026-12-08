@@ -1,0 +1,33 @@
+# The .http syntax the editor understands and keeps as written. Everything here also works in
+# VS Code's REST Client and the JetBrains HTTP Client.
+@host = httpbin.org
+
+### A request line without a method is a GET
+https://{{host}}/uuid
+
+### HTTP/1.1 on the request line
+GET https://{{host}}/headers HTTP/1.1
+User-Agent: orca-http-client-example
+
+###
+# @name createItem
+# A # @name names a request (REST Client and JetBrains both read it).
+POST https://{{host}}/anything/items HTTP/1.1
+Content-Type: application/json
+
+{"name": "widget", "tags": ["a", "b"]}
+
+### A JetBrains response handler is kept, though not run here
+GET https://{{host}}/status/200
+
+> {%
+    client.test("Request executed successfully", function() {
+        client.assert(response.status === 200, "Response status is not 200");
+    });
+%}
+
+### Errors read clearly: this host doesn't exist
+GET https://no-such-host.invalid/
+
+### And nothing listens on this port
+GET http://127.0.0.1:9/

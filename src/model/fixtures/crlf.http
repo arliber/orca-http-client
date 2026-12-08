@@ -1,0 +1,11 @@
+@base = https://httpbin.org
+
+### First
+GET {{base}}/get
+Accept: application/json
+
+### Second
+POST {{base}}/post
+Content-Type: application/json
+
+{"a": 1}

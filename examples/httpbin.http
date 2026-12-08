@@ -1,0 +1,66 @@
+# Requests against httpbin.org, to try the HTTP Client.
+# File variables: define them once with @name = value, use them as {{name}}.
+@base = https://httpbin.org
+@user = arik
+@token = secret-token-123
+
+### Get with query params
+GET {{base}}/get?user={{user}}&lang=en
+Accept: application/json
+
+### Query on several lines
+GET {{base}}/anything
+    ?page=2
+    &pageSize=10
+    &sort=-created
+
+### Post JSON
+POST {{base}}/post
+Content-Type: application/json
+Authorization: Bearer {{token}}
+# X-Debug: 1
+
+{
+  "user": "{{user}}",
+  "id": "{{$guid}}",
+  "createdAt": "{{$datetime iso8601}}",
+  "score": {{$randomInt 1 100}}
+}
+
+### Post a form
+POST {{base}}/post
+Content-Type: application/x-www-form-urlencoded
+
+name={{user}}&color=blue
+
+### Put text
+PUT {{base}}/put
+Content-Type: text/plain
+
+Plain text body, sent as is.
+
+### Delete
+DELETE {{base}}/delete?id=42
+
+### Not found
+GET {{base}}/status/404
+
+### Server error
+GET {{base}}/status/503
+
+### Follows redirects
+GET {{base}}/redirect/2
+
+### Stops at the redirect
+# @no-redirect
+GET {{base}}/redirect-to?url=/get&status_code=302
+
+### Gzipped response
+GET {{base}}/gzip
+
+### An image
+GET {{base}}/image/png
+
+### Slow: cancel it, or wait for the 3 s timeout
+# @timeout 3
+GET {{base}}/delay/6

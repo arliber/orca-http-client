@@ -1,0 +1,41 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stablyai/orca/main/docs/schemas/plugins/orca-plugin.v2.schema.json",
+  "manifestVersion": 2,
+  "id": "http-client",
+  "name": "HTTP Client",
+  "version": "0.1.0",
+  "description": "A visual editor for .http and .rest files: edit requests in a form and send them, with the response beside them.",
+  "license": "MIT",
+  "repository": "https://github.com/arliber/orca-http-client",
+  "icon": "assets/icon.png",
+  "engines": {
+    "orca": ">=1.4.257"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "customEditors": [
+      {
+        "id": "http-client",
+        "title": "HTTP Client",
+        "icon": "assets/icon.png",
+        "extensions": [".http", ".rest"],
+        "entry": "src/editor/main.ts",
+        "priority": "default",
+        "contentKind": "text",
+        "frame": "isolated"
+      }
+    ],
+    "newFiles": [
+      {
+        "id": "http-request",
+        "title": "New HTTP request",
+        "extension": ".http",
+        "template": "templates/new-request.http",
+        "icon": "assets/icon.png"
+      }
+    ]
+  },
+  "capabilities": []
+}

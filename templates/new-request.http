@@ -1,0 +1,12 @@
+# Send a request with Send or Cmd/Ctrl+Enter. Requests are separated by ### lines.
+
+### Get example
+GET https://httpbin.org/get?hello=world
+Accept: application/json
+
+###
+# A POST example: uncomment the lines below to try it.
+# POST https://httpbin.org/post
+# Content-Type: application/json
+#
+# {"hello": "world"}

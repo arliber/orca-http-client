@@ -1,0 +1,75 @@
+### GET request with a header
+GET https://httpbin.org/ip
+Accept: application/json
+
+### GET request with parameter
+GET https://httpbin.org/get?show_env=1
+Accept: application/json
+
+### GET request with environment variables
+GET {{host}}/get?show_env={{show_env}}
+Accept: application/json
+
+### GET request with disabled redirects
+# @no-redirect
+GET http://httpbin.org/status/301
+
+### GET request with dynamic variables
+GET http://httpbin.org/anything?id={{$uuid}}&ts={{$timestamp}}
+
+###
+
+### Send POST request with json body
+POST https://httpbin.org/post
+Content-Type: application/json
+
+{
+  "id": 999,
+  "value": "content"
+}
+
+### Send a form with the text and file fields
+POST https://httpbin.org/post
+Content-Type: multipart/form-data; boundary=WebAppBoundary
+
+--WebAppBoundary
+Content-Disposition: form-data; name="element-name"
+Content-Type: text/plain
+
+Name
+--WebAppBoundary
+Content-Disposition: form-data; name="data"; filename="data.json"
+Content-Type: application/json
+
+< ./request-form-data.json
+--WebAppBoundary--
+
+### Successful test: check response status is 200
+GET https://httpbin.org/status/200
+
+> {%
+    client.test("Request executed successfully", function() {
+        client.assert(response.status === 200, "Response status is not 200");
+    });
+%}
+
+### Response handler with file
+GET https://httpbin.org/get
+
+> scripts/my-script.js
+
+### Redirect response to a file
+GET https://httpbin.org/get
+
+>> myFile.json
+
+### Comparing with previous response
+GET https://httpbin.org/get
+
+<> 2021-01-01T000000.200.json
+
+### In-place variables and a timeout
+@my-host = httpbin.org
+# @timeout 600
+// @connection-timeout 2 m
+GET https://{{my-host}}/delay/1 HTTP/1.1

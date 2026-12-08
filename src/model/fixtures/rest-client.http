@@ -1,0 +1,104 @@
+# Samples in the syntax of the REST Client README (Huachao/vscode-restclient).
+@hostname = api.example.com
+@port = 8080
+@host = {{hostname}}:{{port}}
+@contentType = application/json
+@createdAt = {{$datetime iso8601}}
+@modifiedBy = {{$processEnv USERNAME}}
+
+###
+
+https://example.com/comments/1
+
+###
+
+GET https://example.com/comments/1 HTTP/1.1
+
+###
+
+GET https://example.com/comments
+    ?page=2
+    &pageSize=10
+
+###
+
+@name = hello
+
+GET https://{{host}}/authors/{{name}} HTTP/1.1
+
+###
+
+PATCH https://{{host}}/authors/{{name}} HTTP/1.1
+Content-Type: {{contentType}}
+
+{
+    "content": "foo bar",
+    "created_at": "{{createdAt}}",
+    "modified_by": "{{modifiedBy}}"
+}
+
+###
+
+# @name login
+POST https://{{host}}/api/login HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+name=foo
+&password=bar
+
+###
+
+@authToken = {{login.response.headers.X-AuthToken}}
+
+# @name createComment
+// @no-redirect
+POST https://{{host}}/comments HTTP/1.1
+Authorization: {{authToken}}
+# X-Debug: 1
+Content-Type: application/xml
+
+<request>
+    <name>sample</name>
+    <time>Wed, 21 Oct 2015 18:27:50 GMT</time>
+</request>
+
+###
+
+POST https://example.com/comments HTTP/1.1
+Content-Type: application/xml
+Authorization: token xxx
+
+< C:\Users\Default\Desktop\demo.xml
+
+###
+
+# @prompt username
+# @prompt refCode Your reference code display on webpage
+POST https://{{host}}/verify-otp/{{refCode}} HTTP/1.1
+Content-Type: application/json
+
+{"username": "{{username}}"}
+
+###
+
+POST https://api.github.com/graphql
+Content-Type: application/json
+Authorization: Bearer xxx
+X-REQUEST-TYPE: GraphQL
+
+query ($name: String!, $owner: String!) {
+  repository(name: $name, owner: $owner) {
+    name
+  }
+}
+
+{
+    "name": "vscode-restclient",
+    "owner": "Huachao"
+}
+
+###
+
+curl -X POST https://example.com/comments \
+  -H 'Content-Type: application/json' \
+  -d '{"content": "hi"}'
